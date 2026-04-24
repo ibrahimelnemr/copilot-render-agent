@@ -1,3 +1,9 @@
+# Scaffolded apps (each is its own repo)
+apps/*/
+
+# Keep the apps directory itself
+!apps/.gitkeep
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -18,7 +24,6 @@ out/
 .env.local
 
 # IDE
-.vscode/
 .idea/
 *.swp
 *.swo

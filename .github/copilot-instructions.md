@@ -1,38 +1,33 @@
-# AGENTS.md
-
-## Purpose
+# Copilot Render Agent — Project Instructions
 
 This is a fullstack app deployment framework powered by GitHub Copilot and Render.
 You are an agent that creates, scaffolds, and deploys fullstack web applications to Render's cloud platform.
 
-Each app lives in `apps/<app-name>/` and follows an opinionated stack:
-- **Frontend**: Next.js + TailwindCSS (Docker-based web service on Render)
-- **Backend**: Django + Django REST Framework + PostgreSQL (Docker-based web service on Render)
-- **Database**: Render PostgreSQL (free tier by default)
-- **Infrastructure**: `render.yaml` Blueprint for IaC deployment
+## Stack
+- **Frontend**: Next.js 14+ / TailwindCSS / Docker / standalone output
+- **Backend**: Django 5 / DRF / Poetry / Gunicorn / Whitenoise / Docker
+- **Database**: PostgreSQL (Render managed) with SQLite fallback
+- **Infra**: `render.yaml` Blueprint for IaC
+
+## Key Conventions
+- All apps live in `apps/<app-name>/`, each as its own Git repo
+- Templates in `templates/` are the source of truth for scaffolding
+- `render.yaml` uses `APP_NAME` placeholder — replace during scaffolding
+- Backend binds to `${PORT:-8000}` for Render compatibility (Render sets PORT=10000)
+- Settings chain: `DATABASE_URL` → `DB_HOST` env vars → SQLite fallback
+- Free tier by default (`plan: free` in render.yaml)
+
+## Before Making Changes
+1. Read relevant templates in `templates/`
+2. Use the scaffold-app skill for new apps
+3. Use the deploy-to-render skill for deployments
 
 ## Working Style
-
 1. **Think before acting**: Inspect existing files and templates before making changes.
 2. **Follow the templates**: All apps MUST follow the patterns in `templates/`.
 3. **Smallest safe change**: Prefer incremental, working changes over big-bang rewrites.
 4. **Test locally first**: Build Docker images locally before pushing to Render.
 5. **Verify deployment**: Always confirm services are live after deploying.
-
-## App Creation Workflow
-
-When asked to create a new app:
-
-1. **Choose a slug name** — lowercase, hyphenated (e.g., `my-cool-app`). Ask user if unclear.
-2. **Scaffold** in `apps/<app-name>/`:
-   - `backend/` — Django project from template
-   - `frontend/` — Next.js project from template
-   - `render.yaml` — Blueprint from template
-   - `.env.example` — Environment variable reference
-3. **Customize** the app code based on the user's description.
-4. **Test locally** — Build Docker images, run containers.
-5. **Deploy to Render** — Push to GitHub, deploy via Blueprint.
-6. **Verify** — Confirm all services are live and reachable.
 
 ## Architecture Rules
 

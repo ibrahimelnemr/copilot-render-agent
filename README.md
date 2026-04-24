@@ -102,7 +102,12 @@ This framework is designed to work with VS Code and GitHub Copilot Chat. Open th
 
 ```
 copilot-render-agent/
-├── AGENTS.md                    # Agent instructions for Copilot
+├── .github/                     # Copilot customization files
+│   ├── copilot-instructions.md  # Project-wide agent instructions
+│   ├── agents/                  # Custom agent definitions
+│   ├── skills/                  # scaffold-app, deploy-to-render
+│   ├── prompts/                 # new-app, deploy prompts
+│   └── instructions/            # File-specific instructions
 ├── README.md                    # This file
 ├── templates/                   # App scaffolding templates
 │   ├── backend/                 # Django project template
